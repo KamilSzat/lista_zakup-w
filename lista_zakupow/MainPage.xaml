@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="lista_zakupow.MainPage"
+             x:Name="ShoppingPage"
+             Title="Lista zakupów">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+           
+            <Label 
+                Text="Dodaj produkt"
+                FontAttributes="Bold"
+                FontSize="18"/>
+            <Entry
+                Placeholder="Nazwa produktu"
+                Text="{Binding NewItemName}"
+                />
+            <Entry
+                Placeholder="Cena:  "
+                Keyboard="Numeric"
+                Text="{Binding NewItemPriceText}"
+                />
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Label
+                    Text="Ilość:   "
+                    VerticalOptions="Center"
+                    />
+                <Stepper
+                    Minimum="1"
+                    Maximum="100"
+                    Increment="1"
+                    Value="{Binding NewItemQuantity}"
+                    />
+                <Label
+                    Text="{Binding NewItemQuantity}"
+                    VerticalOptions="Center" 
+                    />    
+
+            </HorizontalStackLayout>
+
+            <Button
+                Text="Dodaj"
+                Command="{Binding AddItemCommand}" />
+
+            <BoxView HeightRequest="1" Color="Gray" Margin="0,10,0,10" />
+
+            <CollectionView
+                ItemsSource="{Binding Items}"
+                Margin="0,0,0,10">
+
+                <CollectionView.Header>
+                    <Grid
+        ColumnDefinitions="3*,2*,2*,2*,Auto"
+        ColumnSpacing="25"
+        Padding="5,0,5,10">
+
+                        <Label Text="Nazwa" Grid.Column="0" FontAttributes="Bold" />
+                        <Label Text="Cena"  Grid.Column="1" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label Text="Ilość"  Grid.Column="2" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label Text="Suma"  Grid.Column="3" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label Text=""      Grid.Column="4" />
+                    </Grid>
+                </CollectionView.Header>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid
+            ColumnDefinitions="3*,2*,2*,2*,Auto"
+            ColumnSpacing="25"
+            Padding="5,5,5,5">
+
+                            <Label
+                Grid.Column="0"
+                Text="{Binding Name}"
+                VerticalOptions="Center" />
+
+                            <Label
+                Grid.Column="1"
+                Text="{Binding Price, StringFormat='{}{0:C}'}"
+                VerticalOptions="Center"
+                HorizontalTextAlignment="Center" />
+
+                            <Label
+                Grid.Column="2"
+                Text="{Binding Quantity}"
+                VerticalOptions="Center"
+                HorizontalTextAlignment="Center" />
+                            
+                            <Label
+                Grid.Column="3"
+                Text="{Binding TotalPrice, StringFormat='{}{0:C}'}"
+                VerticalOptions="Center"
+                HorizontalTextAlignment="Center" />
+
+                            <Button
+                Grid.Column="4"
+                Text="Usuń"
+                Command="{Binding BindingContext.RemoveItemCommand, Source={x:Reference ShoppingPage}}"
+                CommandParameter="{Binding .}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Label
+                Text="{Binding TotalSum, StringFormat='Suma całkowita: {0:C}'}"
+                FontAttributes="Bold"
+                FontSize="18"
+                HorizontalTextAlignment="End" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+
+
+
+           
